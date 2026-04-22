@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useAuth } from "../lib/context/AuthContext";
+import DashboardPageGaleria from "../pages/DashboardPageGaleria";
 
 // Lazy Loading das páginas
 const LoginPage = lazy(() => import("../pages/LoginPage"));
@@ -35,7 +36,7 @@ export function AppRoutes() {
           path="/"
           element={
             <PrivateRoute>
-              <DashboardPage />
+              <DashboardPageGaleria />
             </PrivateRoute>
           }
         />

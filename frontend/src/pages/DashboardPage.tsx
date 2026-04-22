@@ -12,6 +12,7 @@ function DashboardPage() {
     queryFn: () => api.get(`/api/v1/products/?page=${page}`).then(res => res.data),
   });
 
+
   if (isLoading) return <p className="text-center mt-10">Carregando produtos...</p>;
   if (error) return <p className="text-center mt-10 text-red-500">Erro ao carregar os produtos.</p>;
 
@@ -27,8 +28,8 @@ function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {data.results.map((product: Product) => (
-          <div 
-            key={product.id} 
+          <div
+            key={product.id}
             className="border p-4 rounded shadow hover:shadow-lg transition cursor-pointer flex flex-col h-full"
             onClick={() => navigate(`/products/${product.id}`)}
           >
