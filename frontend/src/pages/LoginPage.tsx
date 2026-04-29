@@ -41,14 +41,14 @@ function LoginPage() {
         <h2 className="text-3xl font-bold mb-8 text-center text-gray-800">
           Acessar Conta
         </h2>
-  
+
         <input
           {...register("username")}
           placeholder="Usuário"
           className="text-gray-500 w-full p-3 mb-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <p className="text-red-500 text-sm mb-4">{errors.username?.message}</p>
-  
+
         <input
           {...register("password")}
           type="password"
@@ -56,7 +56,7 @@ function LoginPage() {
           className="text-gray-500 w-full p-3 mb-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <p className="text-red-500 text-sm mb-6">{errors.password?.message}</p>
-  
+
         <button
           type="submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-200"
@@ -65,7 +65,7 @@ function LoginPage() {
         </button>
       </form>
     </div>
-  );  
+  );
 }
 
 export default LoginPage;

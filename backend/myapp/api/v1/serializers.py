@@ -1,4 +1,3 @@
-from requests import request
 
 from myapp.models import Product, Foto, Favorito
 from rest_framework import serializers
@@ -12,6 +11,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
 class FotoSerializer(serializers.ModelSerializer):
     favorito_id = serializers.SerializerMethodField()
+
     class Meta:
         model = Foto
         fields = ['id', 'titulo', 'descricao', 'imagem_url', 'created_at', 'favorito_id']

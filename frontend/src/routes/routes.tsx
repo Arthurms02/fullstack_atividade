@@ -1,13 +1,12 @@
 import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useAuth } from "../lib/context/AuthContext";
-import DashboardPageGaleria from "../pages/DashboardPageGaleria";
 
 // Lazy Loading das páginas
 const LoginPage = lazy(() => import("../pages/LoginPage"));
-const DashboardPage = lazy(() => import("../pages/DashboardPage"));
-const ProductFormPage = lazy(() => import("../pages/ProductFormPage"));
-const ProductDetailPage = lazy(() => import("../pages/ProductDetailPage"));
+const DashboardPageGaleria = lazy(() => import("../pages/DashboardPageGaleria"));
+const ImageFormPage = lazy(() => import("../pages/ImagemFormPage"));
+const ImageDetailPage = lazy(() => import("../pages/ImagemDetailPage"));
 
 
 function PrivateRoute({ children }: { children: JSX.Element }) {
@@ -41,26 +40,26 @@ export function AppRoutes() {
           }
         />
         <Route
-          path="/products/new"
+          path="/image/new"
           element={
             <PrivateRoute>
-              <ProductFormPage />
+              <ImageFormPage />
             </PrivateRoute>
           }
         />
         <Route
-          path="/products/:id"
+          path="/image/:id"
           element={
             <PrivateRoute>
-              <ProductDetailPage />
+              <ImageDetailPage />
             </PrivateRoute>
           }
         />
         <Route
-          path="/products/:id/edit"
+          path="/image/:id/edit"
           element={
             <PrivateRoute>
-              <ProductFormPage />
+              <ImageFormPage />
             </PrivateRoute>
           }
         />

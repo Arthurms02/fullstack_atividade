@@ -50,6 +50,8 @@ class FavoritoViewSet(viewsets.ModelViewSet):
 class FotoViewSet(viewsets.ModelViewSet):
     queryset = Foto.objects.all()
     serializer_class = FotoSerializer
+    search_fields = ['titulo']
+    filterset_fields = ['titulo']
 
     def get_serializer_context(self):
         return {"request": self.request}
