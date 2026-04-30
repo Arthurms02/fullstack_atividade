@@ -1,7 +1,7 @@
 from urllib import request
 
 from django.conf import settings
-from myapp.models import Product, Foto, Favorito
+from myapp.models import Foto, Favorito
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
@@ -9,12 +9,8 @@ from rest_framework_simplejwt.views import (TokenObtainPairView,
                                             TokenRefreshView)
 from rest_framework import permissions
 
-from .serializers import CookieTokenRefreshSerializer, FotoSerializer, ProductSerializer, FavoritoSerializer
+from .serializers import CookieTokenRefreshSerializer, FotoSerializer, FavoritoSerializer
 
-
-class ProductViewSet(viewsets.ModelViewSet):
-    queryset = Product.objects.all()
-    serializer_class = ProductSerializer
 
 class FavoritoViewSet(viewsets.ModelViewSet):
     queryset = Favorito.objects.all()

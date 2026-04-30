@@ -1,13 +1,8 @@
 
-from myapp.models import Product, Foto, Favorito
+from myapp.models import Foto, Favorito
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 
-
-class ProductSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Product
-        fields = '__all__'
 
 class FotoSerializer(serializers.ModelSerializer):
     favorito_id = serializers.SerializerMethodField()
